@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunguma Sarveshwaran Venkatachalam · SAP Analytics Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1E3D; --navy-deep:#071530; --blue:#1E6FE0; --teal:#0BA5A0;
+  --slate:#4A5670; --paper:#F5F7FB; --paper-dim:#EAEFF7; --white:#FFFFFF;
+  --line:#DDE4F0; --ink:#101828; --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif; color:var(--navy); letter-spacing:-0.01em;}
+a{color:inherit; text-decoration:none;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.wrap{max-width:1140px; margin:0 auto; padding:0 32px;}
+::selection{background:var(--teal); color:white;}
+button{font-family:inherit; cursor:pointer;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}}
+
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+header{position:sticky; top:0; z-index:100; background:rgba(245,247,251,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+nav.wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
+.brand{font-family:'Sora',sans-serif; font-weight:700; font-size:1rem; color:var(--navy); display:flex; align-items:center; gap:10px;}
+.brand-mark{width:28px;height:28px;border-radius:7px; background:linear-gradient(135deg,var(--blue),var(--teal)); display:flex;align-items:center;justify-content:center; color:#fff; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:12px;}
+.navlinks{display:flex; gap:32px; font-size:0.9rem; font-weight:500;}
+.navlinks a{color:var(--slate); transition:color .2s;}
+.navlinks a:hover{color:var(--blue);}
+.nav-cta{background:var(--navy); color:#fff !important; padding:9px 18px; border-radius:8px; font-size:0.85rem; font-weight:600; transition:background .2s;}
+.nav-cta:hover{background:var(--blue);}
+
+.hero{position:relative; overflow:hidden; padding:96px 0 80px;
+  background:radial-gradient(1100px 500px at 85% -10%, rgba(30,111,224,0.10), transparent 60%),
+             radial-gradient(800px 400px at -10% 110%, rgba(11,165,160,0.08), transparent 60%);}
+.hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:flex; align-items:center; gap:10px; margin-bottom:20px;}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--teal);}
+.hero h1{font-size:2.9rem; line-height:1.08; font-weight:800; margin-bottom:18px;}
+.hero h1 span{color:var(--blue);}
+.hero p.lede{font-size:1.08rem; color:var(--slate); max-width:520px; margin-bottom:32px;}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:8px; font-weight:600; font-size:0.92rem; border:none; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;}
+.btn-primary{background:var(--navy); color:#fff;}
+.btn-primary:hover{background:var(--blue); transform:translateY(-2px); box-shadow:0 10px 24px rgba(30,111,224,0.28);}
+.btn-ghost{border:1.5px solid var(--line); color:var(--navy); background:#fff;}
+.btn-ghost:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-2px);}
+.hero-meta{display:flex; gap:28px; flex-wrap:wrap; font-size:0.85rem; color:var(--slate);}
+.hero-meta div{display:flex; align-items:center; gap:8px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);}
+
+.pipeline{background:var(--navy); border-radius:18px; padding:34px 28px; box-shadow:0 30px 60px -20px rgba(11,30,61,0.45); position:relative;}
+.pipeline-label{font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:#7FA8E8; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:22px; display:flex; justify-content:space-between; align-items:center;}
+.pipe-live{display:flex; align-items:center; gap:6px; color:var(--teal);}
+.pipe-live .blip{width:6px;height:6px;border-radius:50%;background:var(--teal); animation:pulse 1.6s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.25;}}
+.pipe-stage{display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-top:1px solid rgba(255,255,255,0.08); opacity:0; transform:translateX(-10px); animation:slideIn .6s ease forwards; cursor:default;}
+.pipe-stage:first-of-type{border-top:none;}
+.pipe-stage:nth-child(2){animation-delay:.1s;} .pipe-stage:nth-child(3){animation-delay:.25s;}
+.pipe-stage:nth-child(4){animation-delay:.4s;} .pipe-stage:nth-child(5){animation-delay:.55s;}
+@keyframes slideIn{to{opacity:1; transform:translateX(0);}}
+.pipe-num{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--teal); width:20px; flex-shrink:0; padding-top:2px;}
+.pipe-body h4{color:#fff; font-size:0.95rem; margin-bottom:3px;}
+.pipe-body p{color:#A9BADB; font-size:0.8rem;}
+.pipe-stage:hover .pipe-body h4{color:var(--teal);}
+
+section{padding:88px 0;}
+.section-head{margin-bottom:48px; max-width:640px;}
+.section-head .eyebrow{margin-bottom:14px;}
+.section-head h2{font-size:2.1rem; font-weight:800;}
+.section-head p{color:var(--slate); margin-top:12px; font-size:1rem;}
+
+#about{background:var(--white);}
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+.about-grid p{color:var(--slate); font-size:1.02rem; margin-bottom:16px;}
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.stat-card{border:1px solid var(--line); border-radius:12px; padding:22px 20px; background:var(--paper); transition:border-color .2s, transform .2s;}
+.stat-card:hover{border-color:var(--blue); transform:translateY(-3px);}
+.stat-card .num{font-family:'JetBrains Mono',monospace; font-size:1.9rem; font-weight:600; color:var(--navy);}
+.stat-card .label{font-size:0.82rem; color:var(--slate); margin-top:4px;}
+
+.filter-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+.filter-chip{font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:9px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--white); color:var(--slate); font-weight:500; transition:all .2s ease;}
+.filter-chip:hover{border-color:var(--blue); color:var(--blue);}
+.filter-chip.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+
+#skills{background:var(--paper);}
+.skill-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:44px;}
+.skill-card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:26px 24px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .3s ease;}
+.skill-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px -12px rgba(11,30,61,0.15); border-color:var(--blue);}
+.skill-card.dim{opacity:0.25; transform:scale(0.97);}
+.skill-icon{width:38px;height:38px;border-radius:9px; background:var(--paper-dim); display:flex;align-items:center;justify-content:center; margin-bottom:16px; color:var(--blue); font-family:'JetBrains Mono',monospace; font-weight:600; font-size:0.85rem;}
+.skill-card h4{font-size:1.02rem; margin-bottom:10px;}
+.skill-card p{font-size:0.87rem; color:var(--slate); margin-bottom:14px;}
+.proficiency{height:5px; border-radius:3px; background:var(--paper-dim); overflow:hidden;}
+.proficiency-fill{height:100%; background:linear-gradient(90deg,var(--blue),var(--teal)); width:0%; border-radius:3px; transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+.tool-cloud{display:flex; flex-wrap:wrap; gap:9px;}
+.tool-tag{font-family:'JetBrains Mono',monospace; font-size:0.76rem; padding:7px 12px; border-radius:6px; background:var(--white); border:1px solid var(--line); color:var(--slate); transition:opacity .2s;}
+.tool-tag.dim{opacity:0.2;}
+
+#experience{background:var(--white);}
+.timeline{position:relative;}
+.tl-item{display:grid; grid-template-columns:190px 1fr; gap:36px; padding:34px 0; border-top:1px solid var(--line); transition:opacity .3s ease;}
+.tl-item:first-child{border-top:none;}
+.tl-item.dim{opacity:0.25;}
+.tl-date{font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--teal); padding-top:4px;}
+.tl-content h3{font-size:1.15rem; margin-bottom:2px;}
+.tl-role{color:var(--blue); font-weight:600; font-size:0.92rem; margin-bottom:2px;}
+.tl-loc{color:var(--slate); font-size:0.82rem; margin-bottom:16px;}
+.tl-content ul{list-style:none;}
+.tl-content li{position:relative; padding-left:20px; margin-bottom:10px; color:var(--slate); font-size:0.93rem;}
+.tl-content li::before{content:'→'; position:absolute; left:0; color:var(--teal); font-family:'JetBrains Mono',monospace; font-size:0.8rem;}
+.tl-content li b{color:var(--ink); font-weight:600;}
+
+#projects{background:var(--paper);}
+.proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.proj-card{background:var(--white); border-radius:14px; border:1px solid var(--line); overflow:hidden; transition:transform .25s ease, box-shadow .25s ease;}
+.proj-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px -12px rgba(11,30,61,0.15);}
+.proj-head{padding:28px 24px; display:flex; flex-direction:column; gap:14px; width:100%; text-align:left; background:none; border:none;}
+.proj-impact{font-family:'JetBrains Mono',monospace; font-size:1.6rem; font-weight:600; color:var(--blue);}
+.proj-impact span{font-size:0.75rem; color:var(--slate); font-weight:400; display:block; margin-top:2px; font-family:'Inter',sans-serif;}
+.proj-head h4{font-size:1rem;}
+.proj-head p{font-size:0.87rem; color:var(--slate);}
+.proj-toggle{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--blue); display:flex; align-items:center; gap:6px; margin-top:4px;}
+.proj-toggle .chevron{transition:transform .3s ease;}
+.proj-card.open .proj-toggle .chevron{transform:rotate(180deg);}
+.proj-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.proj-card.open .proj-body{max-height:400px;}
+.proj-body-inner{padding:0 24px 26px; border-top:1px solid var(--line); padding-top:18px; margin-top:2px;}
+.proj-body-inner .blk{margin-bottom:14px;}
+.proj-body-inner .blk b{display:block; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;}
+.proj-body-inner .blk p{font-size:0.86rem; color:var(--slate);}
+
+#articles{background:var(--white);}
+.article-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.article-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px 24px; text-align:left; width:100%; display:flex; flex-direction:column; gap:14px; min-height:230px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+.article-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px -12px rgba(11,30,61,0.15); border-color:var(--blue);}
+.article-tag{font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; display:flex; align-items:center; gap:8px;}
+.article-tag .n{color:var(--slate);}
+.article-card h4{font-size:1.05rem; line-height:1.32;}
+.article-card p{font-size:0.87rem; color:var(--slate); flex-grow:1;}
+.article-read{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--blue); font-weight:600; display:flex; align-items:center; gap:6px; margin-top:auto;}
+.article-card:hover .article-read{gap:10px;}
+.article-read span{transition:transform .2s ease;}
+
+.reader{position:fixed; inset:0; background:var(--paper); z-index:1000; overflow-y:auto; transform:translateY(100%); opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; visibility:hidden;}
+.reader.open{transform:translateY(0); opacity:1; visibility:visible;}
+.reader-bar{position:sticky; top:0; background:rgba(245,247,251,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); z-index:5;}
+.reader-bar .wrap{display:flex; align-items:center; justify-content:space-between; height:64px; max-width:760px;}
+.reader-back{display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.88rem; color:var(--navy); background:none; border:none; padding:8px 0;}
+.reader-back:hover{color:var(--blue);}
+.reader-count{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--slate);}
+.reader-body{max-width:760px; margin:0 auto; padding:56px 32px 120px;}
+.reader-body .article-tag{margin-bottom:20px;}
+.reader-body h1{font-size:2.1rem; line-height:1.18; margin-bottom:14px;}
+.reader-body .dek{font-size:1.08rem; color:var(--slate); font-style:italic; margin-bottom:36px; padding-bottom:32px; border-bottom:1px solid var(--line);}
+.reader-body h3{font-size:1.2rem; margin:36px 0 12px;}
+.reader-body p{font-size:1.02rem; color:#333d4f; margin-bottom:16px; line-height:1.75;}
+.reader-footer{max-width:760px; margin:0 auto; padding:0 32px 80px; display:flex; gap:14px; flex-wrap:wrap;}
+
+#certs{background:var(--white);}
+.cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.cert-card{display:flex; align-items:center; gap:16px; border:1px solid var(--line); border-radius:12px; padding:18px 20px; background:var(--paper); transition:transform .2s, border-color .2s;}
+.cert-card:hover{transform:translateY(-3px); border-color:var(--blue);}
+.cert-badge{width:44px;height:44px;border-radius:10px; flex-shrink:0; background:linear-gradient(135deg,var(--navy),var(--blue)); display:flex;align-items:center;justify-content:center; color:#fff; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.75rem;}
+.cert-card h4{font-size:0.9rem; line-height:1.3;}
+.cert-card p{font-size:0.78rem; color:var(--slate); margin-top:3px;}
+
+#education{background:var(--paper);}
+.edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.edu-card{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:24px;}
+.edu-card h4{font-size:1rem; margin-bottom:4px;}
+.edu-card .school{color:var(--blue); font-weight:600; font-size:0.9rem; margin-bottom:6px;}
+.edu-card .yr{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--slate);}
+
+#contact{background:var(--navy); color:#fff; padding:96px 0 48px; position:relative; overflow:hidden;}
+#contact::before{content:''; position:absolute; inset:0; background:radial-gradient(700px 400px at 90% 10%, rgba(30,111,224,0.25), transparent 60%);}
+#contact .wrap{position:relative;}
+#contact h2{color:#fff; font-size:2.2rem; margin-bottom:14px;}
+#contact p{color:#A9BADB; max-width:480px; margin-bottom:36px; font-size:1.02rem;}
+.contact-row{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:64px;}
+.contact-link{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); padding:13px 20px; border-radius:9px; font-size:0.9rem; font-weight:500; color:#fff; transition:background .2s, border-color .2s;}
+.contact-link:hover{background:rgba(255,255,255,0.12); border-color:var(--teal);}
+footer{border-top:1px solid rgba(255,255,255,0.1); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:#7C8CAE; font-size:0.8rem;}
+
+.totop{position:fixed; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s, transform .2s; z-index:200; border:none; font-size:1.1rem;}
+.totop.show{opacity:1; pointer-events:auto;}
+.totop:hover{transform:translateY(-3px); background:var(--blue);}
+
+@media(max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;} .navlinks{display:none;}
+  .about-grid{grid-template-columns:1fr; gap:32px;} .skill-cards{grid-template-columns:1fr 1fr;}
+  .proj-grid{grid-template-columns:1fr;} .article-grid{grid-template-columns:1fr;} .cert-grid{grid-template-columns:1fr;} .edu-grid{grid-template-columns:1fr;}
+  .tl-item{grid-template-columns:1fr; gap:10px;}
+}
+@media(max-width:560px){ .hero h1{font-size:2.1rem;} .skill-cards{grid-template-columns:1fr;} .wrap{padding:0 20px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="brand-mark">KV</span> Kunguma S. Venkatachalam</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#articles">Articles</a>
+      <a href="#certs">Certifications</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">SAP Analytics Consultant · Liverpool, UK</div>
+      <h1>Turning fragmented SAP data into <span>decisions leaders trust.</span></h1>
+      <p class="lede">4+ years designing BW/4HANA data models, SAP Analytics Cloud dashboards and S/4HANA integrations for logistics, finance and software organisations, cutting reporting latency by up to 80% along the way.</p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn btn-primary">View Experience →</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="dot"></span> Ksarveshvenkatachalam@gmail.com</div>
+        <div><span class="dot"></span> +44 7407 646243</div>
+        <div><span class="dot"></span> 6 SAP / Microsoft Certifications</div>
+      </div>
+    </div>
+    <div class="pipeline">
+      <div class="pipeline-label"><span>// Reporting Delivery Pipeline</span><span class="pipe-live"><span class="blip"></span>live</span></div>
+      <div class="pipe-stage"><div class="pipe-num">01</div><div class="pipe-body"><h4>Extract</h4><p>ODP DataSources, CDS views and delta enabled DTPs from S/4HANA</p></div></div>
+      <div class="pipe-stage"><div class="pipe-num">02</div><div class="pipe-body"><h4>Model</h4><p>ADSOs, CompositeProviders and InfoObjects in BW/4HANA</p></div></div>
+      <div class="pipe-stage"><div class="pipe-num">03</div><div class="pipe-body"><h4>Plan</h4><p>SAC data actions for actual versus plan forecasting cycles</p></div></div>
+      <div class="pipe-stage"><div class="pipe-num">04</div><div class="pipe-body"><h4>Deliver</h4><p>SAC stories and dashboards for same day operational reporting</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Profile</div>
+      <h2>Built for the full SAP analytics lifecycle</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I am an SAP Analytics professional with over four years of experience across BW/4HANA, SAP Analytics Cloud and S/4HANA data environments, delivering analytics solutions that span extraction, data modelling, query development and planning.</p>
+        <p>My work translates complex reporting requirements into scalable SAP architectures, applied across logistics, consulting and software sectors. I hold an MSc in Business Analytics and Management from the University of Liverpool and six professional certifications spanning SAP Analytics Cloud, BW/4HANA, Datasphere, S/4HANA Finance and SAP BTP.</p>
+        <p>What sets my approach apart is fluency across the whole stack, from raw ACDOCA extraction logic through to the SAC story a depot manager checks each morning, so nothing gets lost in translation between functional requirement and technical build.</p>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat-card"><div class="num" data-count="4" data-suffix="+">0</div><div class="label">Years in SAP Analytics</div></div>
+        <div class="stat-card"><div class="num" data-count="80" data-suffix="%">0</div><div class="label">Max reporting latency cut</div></div>
+        <div class="stat-card"><div class="num" data-count="6" data-suffix="">0</div><div class="label">SAP / Microsoft certifications</div></div>
+        <div class="stat-card"><div class="num" data-count="250" data-suffix="K+">0</div><div class="label">Daily records processed, zero failures</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Expertise</div>
+      <h2>Where I add value across the SAP data stack</h2>
+      <p>Filter by module to see how each capability, project and role connects.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="filter-chip active" data-filter="all">All modules</button>
+      <button class="filter-chip" data-filter="bw">BW/4HANA</button>
+      <button class="filter-chip" data-filter="sac">SAC</button>
+      <button class="filter-chip" data-filter="s4">S/4HANA</button>
+      <button class="filter-chip" data-filter="dsp">Datasphere</button>
+      <button class="filter-chip" data-filter="btp">BTP</button>
+    </div>
+    <div class="skill-cards reveal">
+      <div class="skill-card" data-mod="bw">
+        <div class="skill-icon">BW</div>
+        <h4>BW/4HANA Data Modelling</h4>
+        <p>ADSOs, CompositeProviders and InfoObjects structuring enterprise data models across finance, procurement and logistics.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="95"></div></div>
+      </div>
+      <div class="skill-card" data-mod="sac">
+        <div class="skill-icon">SAC</div>
+        <h4>SAP Analytics Cloud</h4>
+        <p>Interactive stories, dashboards and planning models connecting BW queries and S/4HANA data into consumption ready reporting.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="92"></div></div>
+      </div>
+      <div class="skill-card" data-mod="s4">
+        <div class="skill-icon">S/4</div>
+        <h4>S/4HANA Data Integration</h4>
+        <p>CDS view extraction and source to target mappings, managing delta handling and reconciliation between S/4HANA and BW.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="88"></div></div>
+      </div>
+      <div class="skill-card" data-mod="bw">
+        <div class="skill-icon">QRY</div>
+        <h4>Query Development and Reporting</h4>
+        <p>BW queries using restricted and calculated key figures, variables and hierarchical filters for variance and KPI reporting.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="93"></div></div>
+      </div>
+      <div class="skill-card" data-mod="sac">
+        <div class="skill-icon">FCST</div>
+        <h4>Planning and Forecasting</h4>
+        <p>SAC planning models and data actions supporting actual versus plan analysis and operational performance reviews.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="85"></div></div>
+      </div>
+      <div class="skill-card" data-mod="dsp">
+        <div class="skill-icon">DSP</div>
+        <h4>SAP Datasphere</h4>
+        <p>Semantic layers and analytical models connecting SAP source systems to Datasphere spaces for downstream SAC consumption.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="80"></div></div>
+      </div>
+      <div class="skill-card" data-mod="btp">
+        <div class="skill-icon">BTP</div>
+        <h4>SAP BTP and Cloud Architecture</h4>
+        <p>Aligning cloud based analytics services with on premise BW landscapes to support integration and extension planning.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="78"></div></div>
+      </div>
+      <div class="skill-card" data-mod="bw">
+        <div class="skill-icon">OPS</div>
+        <h4>Production Support</h4>
+        <p>Diagnosing and resolving data load failures, delta inconsistencies and query performance issues in live environments.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="90"></div></div>
+      </div>
+      <div class="skill-card" data-mod="s4">
+        <div class="skill-icon">REQ</div>
+        <h4>Stakeholder Translation</h4>
+        <p>Converting functional business requirements into technical specifications aligned with reporting and planning objectives.</p>
+        <div class="proficiency"><div class="proficiency-fill" data-level="91"></div></div>
+      </div>
+    </div>
+    <div class="tool-cloud reveal">
+      <span class="tool-tag" data-mod="bw">SAP BW/4HANA</span><span class="tool-tag" data-mod="bw">SAP BW</span><span class="tool-tag" data-mod="bw">ADSO</span>
+      <span class="tool-tag" data-mod="bw">CompositeProvider</span><span class="tool-tag" data-mod="bw">InfoObjects</span><span class="tool-tag" data-mod="bw">Transformations</span>
+      <span class="tool-tag" data-mod="bw">DTP</span><span class="tool-tag" data-mod="bw">DataSources</span><span class="tool-tag" data-mod="s4">ODP Extraction</span>
+      <span class="tool-tag" data-mod="s4">SAP S/4HANA</span><span class="tool-tag" data-mod="s4">ABAP CDS Views</span><span class="tool-tag" data-mod="s4">ACDOCA</span>
+      <span class="tool-tag" data-mod="s4">ACDOCP</span><span class="tool-tag" data-mod="sac">SAP Analytics Cloud</span><span class="tool-tag" data-mod="sac">SAC Planning</span>
+      <span class="tool-tag" data-mod="dsp">SAP Datasphere</span><span class="tool-tag" data-mod="btp">SAP BTP</span><span class="tool-tag" data-mod="bw">Eclipse BW Modeling Tools</span>
+      <span class="tool-tag" data-mod="bw">SAP GUI</span><span class="tool-tag" data-mod="bw">BW Query Designer</span><span class="tool-tag" data-mod="s4">SAP Fiori</span>
+      <span class="tool-tag" data-mod="all">Python</span><span class="tool-tag" data-mod="all">R</span><span class="tool-tag" data-mod="all">Power BI</span>
+      <span class="tool-tag" data-mod="bw">Hierarchies</span><span class="tool-tag" data-mod="bw">Master Data Management</span><span class="tool-tag" data-mod="all">Agile and Scrum</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Career</div>
+      <h2>Professional experience</h2>
+      <p>Four consecutive SAP delivery roles spanning logistics, academic research, consulting and product engineering.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item reveal" data-mod="bw sac s4">
+        <div class="tl-date">May 2025 to Apr 2026</div>
+        <div class="tl-content">
+          <h3>3PL</h3>
+          <div class="tl-role">SAP BW/4HANA and Analytics Consultant</div>
+          <div class="tl-loc">Manchester, United Kingdom</div>
+          <ul>
+            <li>Led design of BW/4HANA CompositeProviders consolidating warehouse, transport and inventory data from S/4HANA, <b>reducing manual reconciliation effort by 40%</b> across three regional hubs.</li>
+            <li>Directed development of SAC dashboards tracking on time delivery and PO cycle time KPIs, <b>cutting reporting turnaround from five days to same day</b> for twelve depot managers.</li>
+            <li>Owned extraction architecture using ODP based DataSources and delta enabled DTPs, processing <b>over 250,000 daily records with zero reconciliation failures</b> across two quarters.</li>
+            <li>Established restricted and calculated key figure logic, <b>improving freight capacity forecast accuracy by 18%</b> against prior manual spreadsheet models.</li>
+            <li>Optimised BW query runtime through aggregate design and read mode tuning, <b>reducing dashboard load time by 45%</b>.</li>
+            <li>Provided production support for BW data loads, <b>maintaining 99.5% data availability</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-mod="all">
+        <div class="tl-date">Jan 2024 to Sep 2024</div>
+        <div class="tl-content">
+          <h3>University of Liverpool</h3>
+          <div class="tl-role">Data and Analytics Research Engineer, MSc Research Appointment</div>
+          <div class="tl-loc">Liverpool, United Kingdom</div>
+          <ul>
+            <li>Designed a RAG based retrieval architecture, <b>improving retrieval precision by 27%</b> across a 5,000 document academic corpus.</li>
+            <li>Built a data engineering pipeline automating ingestion and transformation, <b>reducing manual processing time by 35%</b> for a six member research team.</li>
+            <li>Established a prompt engineering and evaluation framework benchmarking output quality across <b>400 test cases</b>, informing the adopted architecture.</li>
+            <li>Delivered a technical assessment comparing three retrieval architectures to faculty supervisors and postgraduate collaborators.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-mod="bw sac s4">
+        <div class="tl-date">Jul 2022 to Sep 2023</div>
+        <div class="tl-content">
+          <h3>SIAM Computing</h3>
+          <div class="tl-role">SAP Analytics Consultant, Data, Analytics and AI</div>
+          <div class="tl-loc">Remote</div>
+          <ul>
+            <li>Directed requirement analysis and technical design for a BW/4HANA financial consolidation model, <b>reducing month end close reporting time by 30%</b> for a multinational client.</li>
+            <li>Architected CDS view extraction pipelines integrating ACDOCA data into BW, enabling consolidated reporting across <b>forty cost centres with zero data loss incidents</b>.</li>
+            <li>Led a five member workstream delivering SAC planning models, <b>improving forecast turnaround from three weeks to five days</b>.</li>
+            <li>Established data validation and reconciliation protocols, <b>reducing reporting discrepancies by 45%</b> ahead of a regulatory audit.</li>
+            <li>Performed query performance tuning through InfoProvider partitioning, <b>reducing execution time by 35%</b> during peak month end cycles.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-mod="bw">
+        <div class="tl-date">Oct 2021 to Jul 2022</div>
+        <div class="tl-content">
+          <h3>OptiSol Business Solutions</h3>
+          <div class="tl-role">SAP BW and Data Analyst</div>
+          <div class="tl-loc">Remote</div>
+          <ul>
+            <li>Built BW query objects using restricted and calculated key figures across <b>fifteen software deployment environments</b>.</li>
+            <li>Developed DataSource and transformation logic, <b>reducing nightly batch load processing time by 25%</b>.</li>
+            <li>Owned testing and technical documentation, achieving a <b>98% defect free release rate</b> across four consecutive product iterations.</li>
+            <li>Collaborated with product and engineering teams, supporting onboarding of <b>eight new enterprise clients</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Impact</div>
+      <h2>Key projects</h2>
+      <p>Click a card to open the full case study.</p>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <button class="proj-head">
+          <div class="proj-impact" data-count="80" data-suffix="%">0%<span>reduction in reporting latency</span></div>
+          <h4>Logistics Analytics Consolidation Platform</h4>
+          <p>Unified fragmented warehouse and transport data into a single BW/4HANA model.</p>
+          <div class="proj-toggle">View case study <span class="chevron">▾</span></div>
+        </button>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="blk"><b>Challenge</b><p>Warehouse, transport and inventory data lived in separate S/4HANA source structures, forcing manual reconciliation across three regional hubs before any report could be trusted.</p></div>
+          <div class="blk"><b>Approach</b><p>Designed BW/4HANA CompositeProviders to consolidate all three data streams into one model, then built SAC dashboards on top for on time delivery and PO cycle time KPIs.</p></div>
+          <div class="blk"><b>Result</b><p>Reporting latency cut by 80%, manual reconciliation effort down 40%, and twelve depot managers moved from five day to same day operational reporting.</p></div>
+        </div></div>
+      </div>
+      <div class="proj-card">
+        <button class="proj-head">
+          <div class="proj-impact" data-count="30" data-suffix="%">0%<span>faster month end close</span></div>
+          <h4>Financial Consolidation and Planning Redesign</h4>
+          <p>Re architected legacy reporting into CDS driven BW extraction with SAC planning.</p>
+          <div class="proj-toggle">View case study <span class="chevron">▾</span></div>
+        </button>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="blk"><b>Challenge</b><p>A multinational finance function relied on manual spreadsheet reconciliation for group consolidation, slowing month end close and creating audit risk across forty cost centres.</p></div>
+          <div class="blk"><b>Approach</b><p>Architected CDS view extraction pipelines pulling ACDOCA data from S/4HANA into BW, then layered SAC planning models for actual versus plan variance analysis with self service input controls.</p></div>
+          <div class="blk"><b>Result</b><p>Month end close time cut by 30%, zero data loss incidents across forty cost centres, and forecast turnaround improved from three weeks to five days.</p></div>
+        </div></div>
+      </div>
+      <div class="proj-card">
+        <button class="proj-head">
+          <div class="proj-impact" data-count="27" data-suffix="%">0%<span>gain in retrieval precision</span></div>
+          <h4>Retrieval Architecture Evaluation Framework</h4>
+          <p>A RAG based evaluation pipeline benchmarking retrieval precision and prompt performance.</p>
+          <div class="proj-toggle">View case study <span class="chevron">▾</span></div>
+        </button>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="blk"><b>Challenge</b><p>A six member research team needed a repeatable way to compare retrieval architectures across a 5,000 document academic corpus, with no existing benchmarking framework.</p></div>
+          <div class="blk"><b>Approach</b><p>Built a RAG based evaluation pipeline testing embedding strategies and a prompt engineering framework scored across 400 test cases, then compared three retrieval architectures head to head.</p></div>
+          <div class="blk"><b>Result</b><p>27% improvement in retrieval precision, adopted as a reusable framework for three subsequent research cycles.</p></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Writing</div>
+      <h2>Articles and perspectives</h2>
+      <p>Notes from the field on SAP data architecture, planning and analytics. Click any article to read it here.</p>
+    </div>
+    <div class="article-grid reveal" id="article-grid"></div>
+  </div>
+</section>
+
+<div class="reader" id="reader">
+  <div class="reader-bar">
+    <div class="wrap">
+      <button class="reader-back" id="reader-back">← Back to portfolio</button>
+      <div class="reader-count" id="reader-count"></div>
+    </div>
+  </div>
+  <div class="reader-body" id="reader-body"></div>
+  <div class="reader-footer">
+    <button class="btn btn-ghost" id="reader-prev">← Previous article</button>
+    <button class="btn btn-primary" id="reader-next">Next article →</button>
+  </div>
+</div>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications</h2>
+    </div>
+    <div class="cert-grid reveal">
+      <div class="cert-card"><div class="cert-badge">SAP</div><div><h4>SAP Certified Application Associate: SAP Analytics Cloud</h4><p>SAP SE · 2023</p></div></div>
+      <div class="cert-card"><div class="cert-badge">SAP</div><div><h4>SAP Certified Application Associate: BW/4HANA Data Modelling</h4><p>SAP SE · 2024</p></div></div>
+      <div class="cert-card"><div class="cert-badge">PBI</div><div><h4>Microsoft Certified: Power BI Data Analyst Associate</h4><p>Microsoft · 2022</p></div></div>
+      <div class="cert-card"><div class="cert-badge">SAP</div><div><h4>SAP Certified Application Associate: SAP Datasphere</h4><p>SAP SE · 2025</p></div></div>
+      <div class="cert-card"><div class="cert-badge">SAP</div><div><h4>SAP Certified Application Associate: S/4HANA Financial Accounting</h4><p>SAP SE · 2025</p></div></div>
+      <div class="cert-card"><div class="cert-badge">SAP</div><div><h4>SAP Certified Technology Associate: SAP BTP</h4><p>SAP SE · 2026</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Education</div>
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <h4>MSc Business Analytics and Management</h4>
+        <div class="school">University of Liverpool</div>
+        <div class="yr">Grade: Merit · 2023 to 2024</div>
+      </div>
+      <div class="edu-card">
+        <h4>Bachelor of Engineering, Computer Science and Engineering</h4>
+        <div class="school">Anna University</div>
+        <div class="yr">Grade: First · 2016 to 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#7FA8E8;">Let's talk</div>
+    <h2>Looking for an SAP Analytics Consultant<br>who ships measurable results?</h2>
+    <p>Open to SAP BW/4HANA, SAC and S/4HANA analytics roles. I will respond within a day.</p>
+    <div class="contact-row">
+      <a href="mailto:Ksarveshvenkatachalam@gmail.com" class="contact-link">✉ Ksarveshvenkatachalam@gmail.com</a>
+      <a href="tel:+447407646243" class="contact-link">☎ +44 7407 646243</a>
+      <a href="#" class="contact-link">📍 Liverpool, United Kingdom</a>
+    </div>
+    <footer>
+      <div>© 2026 Kunguma Sarveshwaran Venkatachalam</div>
+      <div class="mono">Built for SAP Analytics and BW/4HANA roles</div>
+    </footer>
+  </div>
+</section>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+},{threshold:0.12});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+function animateCount(el){
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const dur = 1200; const start = performance.now();
+  function tick(now){
+    const p = Math.min((now-start)/dur, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    const val = Math.round(target * eased);
+    el.textContent = val + suffix;
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const countEls = document.querySelectorAll('[data-count]');
+const countObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); countObserver.unobserve(e.target); } });
+},{threshold:0.5});
+countEls.forEach(el=>countObserver.observe(el));
+
+const profBars = document.querySelectorAll('.proficiency-fill');
+const profObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.width = e.target.dataset.level + '%'; profObserver.unobserve(e.target); } });
+},{threshold:0.4});
+profBars.forEach(el=>profObserver.observe(el));
+
+const chips = document.querySelectorAll('.filter-chip');
+const skillCards = document.querySelectorAll('.skill-card');
+const toolTags = document.querySelectorAll('.tool-tag');
+const tlItems = document.querySelectorAll('.tl-item');
+chips.forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    chips.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.filter;
+    skillCards.forEach(c=>{ c.classList.toggle('dim', f!=='all' && c.dataset.mod!==f); });
+    toolTags.forEach(t=>{ const mod = t.dataset.mod; t.classList.toggle('dim', f!=='all' && mod!=='all' && mod!==f); });
+    tlItems.forEach(t=>{ const mods = (t.dataset.mod||'').split(' '); t.classList.toggle('dim', f!=='all' && !mods.includes(f) && !mods.includes('all')); });
+  });
+});
+
+document.querySelectorAll('.proj-head').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ btn.closest('.proj-card').classList.toggle('open'); });
+});
+
+const ARTICLES = [
+  {
+    tag:'Supply Chain', title:'From S/4HANA to Same Day Insight: Rethinking Real Time Visibility in Supply Chain Analytics',
+    dek:'A perspective on why most logistics reporting still lags the business it serves, and what a genuinely real time architecture looks like.',
+    body:[
+      ['The Real Bottleneck Is Not the Dashboard','It is tempting to treat this as a visualisation problem: build a nicer dashboard, add a filter, ship it. In practice, the bottleneck almost always sits upstream, in how data is extracted, modelled and consolidated before it ever reaches a screen. A logistics operation typically pulls data from multiple source systems: transport management, warehouse management, procurement, and increasingly, IoT driven tracking feeds. Each of these systems has its own grain, its own update frequency, and its own definition of what on time actually means. Without a deliberate modelling layer that reconciles these definitions before reporting, any dashboard built on top is just an attractive way of displaying disagreement.'],
+      ['Designing for Delta, Not Just Volume','Most conversations about scaling analytics focus on volume: how many records, how many users, how many depots. The more interesting design question is delta: how do you process only what has changed, fast enough that a dashboard refresh reflects reality within minutes rather than overnight. This is where extraction architecture becomes a genuine competitive differentiator rather than a back office concern. Delta enabled extraction, paired with well designed CompositeProviders that consolidate warehouse, transport and inventory data at a consistent grain, allows a reporting layer to stay current without reprocessing an entire dataset every cycle. The difference between a batch driven and a delta driven architecture is often the difference between a report a manager checks once a day and a dashboard a manager actually keeps open.'],
+      ['Exception Reporting as a Design Philosophy, Not a Feature','There is a quieter shift happening in how mature logistics operations think about reporting: away from comprehensive dashboards that show everything, and towards exception based views that surface only what needs a decision. This is not a UI preference. It reflects an understanding that operational teams do not have time to interpret a wall of KPIs. They need to know, immediately, which of the two hundred deliveries today is at risk, and why. Building that requires reporting logic capable of applying thresholds and variance rules at the query layer itself, rather than leaving interpretation entirely to the end user. Done well, this turns a reporting tool into something closer to an early warning system.'],
+      ['What This Means for the Next Wave of Logistics Analytics','As supply chains become more distributed and more exposed to external shocks such as fuel costs, carrier disruptions and demand volatility, the organisations that will out perform are not necessarily the ones with the most data. They are the ones whose data architecture is disciplined enough to turn that data into a same day decision rather than a next week postmortem. That is a modelling and engineering challenge as much as an analytics one, and it deserves more attention than it typically gets in conversations that stay focused on dashboards alone.']
+    ]
+  },
+  {
+    tag:'AI and RAG', title:'Why Retrieval Quality, Not Model Size, Decides Whether RAG Actually Works',
+    dek:'Lessons from building and benchmarking a retrieval augmented generation evaluation framework.',
+    body:[
+      ['The Part Everyone Skips: Measuring Retrieval Before Measuring Generation','It is common to see teams jump straight to evaluating the final generated answer, checking whether it sounds right or matches a reference summary, without first asking a more basic question: did the system retrieve the correct document at all. If retrieval precision is poor, no amount of prompt engineering downstream will reliably fix it, because the model is being asked to reason over the wrong evidence. Building a proper evaluation framework means separating these two failure modes clearly: retrieval failures, where the right document was never surfaced, and generation failures, where the right document was retrieved but poorly used. Conflating the two makes debugging almost impossible.'],
+      ['Embedding Strategy Is a Design Decision, Not a Default Setting','One of the more underrated levers in retrieval quality is how documents are chunked and embedded in the first place. Naive fixed length chunking tends to fragment context in ways that hurt precision on longer, structurally complex documents, exactly the kind found in academic and technical corpora. Testing multiple embedding and chunking strategies against a benchmark corpus, rather than accepting a library default configuration, routinely surfaces double digit improvements in retrieval precision. That is not a marginal gain. It is often the difference between a system that is usable and one that quietly erodes trust every time it returns an irrelevant source.'],
+      ['Benchmarking at Scale Changes What You Notice','Small scale testing hides problems that only appear once a system faces real document volume. Running evaluation across several hundred test cases and a corpus of several thousand documents reveals failure patterns invisible in a ten document demo: retrieval latency that degrades unevenly as the corpus grows, embedding models that perform well on short queries but poorly on multi part questions, and prompt structures that work in isolation but break down when multiple retrieved passages start to contradict each other. None of these show up until the evaluation framework is built to stress test the system rather than simply confirm it works.'],
+      ['What This Means Beyond the Lab','The organisations getting real value from RAG are not necessarily the ones with access to the largest models. They are the ones treating retrieval architecture as a first class engineering problem, worthy of the same rigour as any other data pipeline, rather than an afterthought bolted onto a language model. As more enterprise search and knowledge management tools adopt this pattern, the teams that invest early in proper retrieval evaluation will be the ones whose AI features earn user trust, instead of becoming another tool people quietly stop using after the first bad answer.']
+    ]
+  },
+  {
+    tag:'Finance', title:'The Quiet Cost of Month End: Why Financial Consolidation Is Still Broken in Many Enterprises',
+    dek:'A look at why closing the books remains one of the slowest processes in large organisations, and what a properly modelled data layer changes.',
+    body:[
+      ['Consolidation Is a Modelling Problem Disguised as a Process Problem','When organisations try to speed up month end close, the first instinct is usually process redesign: tighter deadlines, more checklists, earlier sign offs. These help at the margins, but they do not address the underlying issue, which is that the financial data itself is not modelled in a way that supports fast, trustworthy consolidation. Building a data model that correctly represents group and subsidiary hierarchies, with consistent master data across cost centres, is unglamorous work. It is also the single highest leverage intervention available, because every downstream reporting and planning process inherits whatever structure, or disorder, exists at this layer.'],
+      ['Where the Time Actually Goes','A closer look at a typical close cycle usually reveals that the majority of elapsed time is not spent analysing numbers, it is spent reconciling them. Mapping source to target transformations correctly, validating that extracted data matches source system totals, and resolving discrepancies before they propagate into consolidated reports consumes far more effort than the actual variance analysis finance teams are meant to focus on. Automating and hardening this validation layer, so that discrepancies are caught immediately rather than discovered days later during review, routinely removes far more time from the close cycle than any change to the reporting templates themselves.'],
+      ['Planning Deserves the Same Rigour as Reporting','Forecasting and variance analysis are often bolted onto a consolidation process as an afterthought, using separate spreadsheets that drift out of sync with actuals almost immediately. Treating planning as a first class extension of the same data model, rather than a parallel, manually maintained process, changes the nature of the forecast conversation entirely. When actual versus plan variance can be generated directly from a shared, validated data layer, the finance function spends its time interpreting variance rather than reconciling why two versions of the same number disagree.'],
+      ['The Broader Lesson for Finance Transformation','The organisations that meaningfully shorten their close cycles are rarely the ones that adopted the newest reporting tool. They are the ones that treated the underlying data architecture as the actual problem worth solving, investing in consistent hierarchies, validated extraction, and a planning layer built on the same foundation as actuals. It is less visible work than a new dashboard, but it is the difference between a finance function that reports the past and one that can credibly plan the future.']
+    ]
+  },
+  {
+    tag:'Architecture', title:'Designing Analytics for Many Clients at Once: The Hidden Complexity of Multi Tenant Reporting',
+    dek:'What building configurable BW reporting for multiple clients teaches you about the limits of a one size fits all data model.',
+    body:[
+      ['The Real Question Is Not Configurability, It Is Where Variation Belongs','The more durable approach is to be deliberate about which parts of the data model are genuinely shared across clients, and which parts are allowed to vary. Core structures such as InfoObjects, master data definitions and the shape of the underlying providers benefit enormously from staying standardised, because every deviation here creates a maintenance burden that compounds across every future release. Variation belongs at the query layer, where variables and filters can absorb client specific reporting parameters without forcing changes to the underlying model itself. Getting this boundary wrong in either direction is usually what causes multi tenant analytics products to become unmaintainable within a year or two.'],
+      ['Testing Is Where Multi Tenant Products Actually Live or Die','A single client reporting change can be tested against one dataset, by one team, against one set of expectations. A multi tenant product does not have that luxury. The same query change needs to behave correctly across every client configuration it might interact with, some of which were set up months or years earlier by people no longer on the team. This is where regression testing stops being a nice to have and becomes the primary safeguard against silently breaking a client reporting experience during an unrelated release. Catching even a small number of these defects before release, consistently, is often a better indicator of product maturity than any feature shipped that quarter.'],
+      ['Documentation as a Product Feature, Not an Afterthought','In a single client build, tribal knowledge about why a particular model decision was made can survive informally, carried in the heads of the two or three people who built it. That does not survive contact with fifteen clients and a growing team. Technical specifications and documentation stop being a compliance exercise and start being the only reliable way new team members understand why a given client configuration diverges from the standard model, and whether that divergence was intentional or accidental technical debt.'],
+      ['What This Means for Anyone Building Analytics Products at Scale','The teams that build multi tenant analytics well are not the ones with the most flexible configuration system. They are the ones with the clearest opinion about what should never be configurable in the first place. That discipline, more than any single technical choice, is what determines whether a reporting product can grow from three clients to thirty without collapsing under its own flexibility.']
+    ]
+  },
+  {
+    tag:'BW and Datasphere', title:'BW/4HANA Is Not Being Replaced: It Is Being Redefined by Datasphere',
+    dek:'Why the most useful way to think about SAP Datasphere is not as a BW replacement, but as a shift in where modelling responsibility lives.',
+    body:[
+      ['What Datasphere Actually Changes','BW core strength was always its ability to enforce a rigorous, governed model close to the data: InfoObjects, hierarchies and transformations that gave an organisation one consistent definition of a customer, a cost centre or a product, regardless of which report consumed it. Datasphere does not discard this discipline, it extends it into a landscape where data increasingly lives outside a single SAP system entirely. Spaces and semantic models in Datasphere are, in effect, an attempt to bring BW style governance to a world of hybrid, multi source data, without forcing every dataset through a full BW extraction and transformation cycle first.'],
+      ['The Real Design Question: Where Should Complexity Live?','The practical decision facing SAP data teams today is not BW or Datasphere but where each layer of complexity should sit. Deeply governed, high volume transactional reporting, such as financial consolidation or operational KPIs derived from ACDOCA scale data, still benefits from the rigour of BW/4HANA modelling, where performance tuning, aggregate design and delta handling are mature and well understood. Lighter weight, exploratory or cross domain analytics, where speed of iteration matters more than deep governance, is where Datasphere federated modelling genuinely earns its place. Treating this as a binary migration decision, rather than a landscape design decision, is where many organisations lose months debating the wrong question.'],
+      ['The Risk of Rushing the Transition','There is a real temptation, encouraged by vendor roadmaps, to treat Datasphere adoption as inherently modern and BW as inherently legacy. That framing ignores the years of institutional knowledge embedded in a well built BW model: hierarchies, key figure logic, exception reporting rules that took real effort to get right. A hybrid architecture that lets BW continue serving what it does best, while Datasphere absorbs new, federated use cases, is almost always a more defensible strategy than a forced migration driven by roadmap anxiety rather than an actual business case.'],
+      ['What This Means for SAP Data Professionals','The skill that matters most in this transition is not familiarity with a specific tool, but the ability to reason about where governance, performance and flexibility trade offs should sit across a hybrid landscape. That is a modelling and architecture skill, not a product training exercise, and it is likely to be the differentiator between SAP analytics professionals who simply operate the new platform and those who can actually design where it belongs.']
+    ]
+  },
+  {
+    tag:'SAC', title:'A Beautiful SAC Story Cannot Fix a Broken BW Query Underneath It',
+    dek:'Why the most common failure point in SAP Analytics Cloud projects has nothing to do with SAC at all.',
+    body:[
+      ['The Demo Trap','A dashboard built against a narrow, well behaved dataset for a demo will almost always look impressive. The trouble starts when that same dashboard is connected to a production BW query that was designed around a single reporting use case, then gets stretched with more filters, more drill paths, more variance calculations, to answer questions it was never modelled to support. Restricted and calculated key figures added as an afterthought, rather than designed into the query from the start, tend to produce numbers that are technically correct in isolation but inconsistent the moment two metrics are compared side by side. Users notice inconsistency long before they can articulate why it is happening.'],
+      ['Why Query Design Discipline Still Matters in a Cloud First World','It is easy to assume that SAC flexibility, including live connections, blended models and in app calculations, reduces the importance of rigorous upstream query design. The opposite is closer to true. Because SAC makes it so easy for a business user to add a new dimension or filter on the fly, an underlying model with weak variable logic or poorly defined hierarchies gets exposed to far more scrutiny, far faster, than it would in a traditional static report. The organisations getting durable value from SAC are, almost without exception, the ones that treated BW query design, including key figures, variables and exception thresholds, as seriously as the dashboard layer built on top of it.'],
+      ['Planning Makes This Even More Visible','The stakes rise further once SAC Planning enters the picture. A planning model built on an inconsistent or loosely governed data foundation does not just display wrong numbers, it lets business users write inputs back into a structure that cannot reliably reconcile with actuals. Data actions and input controls can enforce workflow discipline, but they cannot compensate for a data model that was never designed to support two way planning traffic in the first place. This is usually where the cost of skipping upstream modelling rigour becomes financially, not just visually, obvious.'],
+      ['The Standard Worth Holding','The right question when scoping any SAC initiative is not how good can we make this look, but is the query and data model underneath disciplined enough to survive real usage. Dashboards are the part everyone sees first. The query design underneath is the part that determines whether anyone still trusts the dashboard six months later.']
+    ]
+  },
+  {
+    tag:'FP and A', title:'Why Most FP and A Teams Still Trust Excel More Than the Planning Tool Meant to Replace It',
+    dek:'What SAP Analytics Cloud Planning actually has to get right before finance teams will let go of the spreadsheet.',
+    body:[
+      ['Spreadsheets Win on Trust, Not on Features','A spreadsheet real advantage was never its formula engine. It was that a finance analyst could see, cell by cell, exactly how a number was derived, and could reshape the logic instantly without waiting on anyone else. Data actions, calculated measures and version management in SAC Planning can absolutely deliver this, but only if they are modelled with the same care a finance analyst would apply to a formula, rather than treated as generic configuration to be set once and left alone.'],
+      ['Versioning Is Where Most Planning Models Quietly Fail','Financial planning is never a single number, it is actuals, budget, multiple forecast iterations, and often a handful of scenario versions being compared simultaneously. A planning model that does not cleanly separate these versions, with clear rules for how each one is created, locked and rolled forward, becomes a source of confusion rather than clarity the moment two people are looking at what they assume is the same forecast and getting different numbers. Getting version and dimension design right at the outset is unglamorous work, but it is the single biggest determinant of whether a planning model survives contact with a real quarterly cycle.'],
+      ['Forecasting Needs to Explain Variance, Not Just Display It','The moment planning and actuals sit on the same underlying model, a genuinely useful capability becomes available: variance that explains itself, rather than variance that simply gets reported as a number and interpreted manually afterwards. Building this well means designing the model so that a variance figure can be traced back to the specific driver, whether volume, rate or timing, that caused it, rather than leaving that reconciliation to a separate spreadsheet exercise that undermines the very tool meant to replace it.'],
+      ['What Actually Earns the Trust Back','Replacing Excel in FP and A is not primarily a technology adoption challenge. It is a design challenge: building a planning model transparent enough that an analyst can trust a number without needing to reverse engineer it, and flexible enough that a genuine business question does not require waiting for the next release cycle to answer. Platforms that get this right do not win because they are more powerful than a spreadsheet. They win because, for the first time, they are just as trustworthy.']
+    ]
+  }
+];
+
+const grid = document.getElementById('article-grid');
+ARTICLES.forEach((a,i)=>{
+  const card = document.createElement('button');
+  card.className = 'article-card';
+  card.innerHTML = `<div class="article-tag"><span class="n">0${i+1}</span> · ${a.tag}</div>
+    <h4>${a.title}</h4><p>${a.dek}</p>
+    <div class="article-read">Read article <span>→</span></div>`;
+  card.addEventListener('click', ()=>openArticle(i));
+  grid.appendChild(card);
+});
+
+const reader = document.getElementById('reader');
+const readerBody = document.getElementById('reader-body');
+const readerCount = document.getElementById('reader-count');
+function renderArticle(i){
+  const a = ARTICLES[i];
+  const words = a.body.reduce((n,s)=>n+s[1].split(' ').length,0);
+  const mins = Math.max(2, Math.round(words/200));
+  readerCount.textContent = `Article ${i+1} of ${ARTICLES.length} · ${mins} min read`;
+  readerBody.innerHTML = `<div class="article-tag">${a.tag}</div>
+    <h1>${a.title}</h1>
+    <div class="dek">${a.dek}</div>
+    ${a.body.map(sec=>`<h3>${sec[0]}</h3><p>${sec[1]}</p>`).join('')}`;
+}
+function openArticle(i){
+  reader.dataset.idx = i;
+  renderArticle(i);
+  reader.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  reader.scrollTop = 0;
+  history.pushState({article:i}, '', '#article-'+(i+1));
+}
+function closeArticle(){
+  reader.classList.remove('open');
+  document.body.style.overflow = '';
+  history.pushState({}, '', '#articles');
+}
+document.getElementById('reader-back').addEventListener('click', closeArticle);
+document.getElementById('reader-prev').addEventListener('click', ()=>{
+  const i = (parseInt(reader.dataset.idx)-1+ARTICLES.length)%ARTICLES.length;
+  openArticle(i); reader.scrollTop = 0;
+});
+document.getElementById('reader-next').addEventListener('click', ()=>{
+  const i = (parseInt(reader.dataset.idx)+1)%ARTICLES.length;
+  openArticle(i); reader.scrollTop = 0;
+});
+window.addEventListener('popstate', ()=>{
+  if(!location.hash.startsWith('#article-')) closeArticle();
+});
+if(location.hash.startsWith('#article-')){
+  const i = parseInt(location.hash.replace('#article-',''))-1;
+  if(i>=0 && i<ARTICLES.length) openArticle(i);
+}
+
+const totop = document.getElementById('totop');
+window.addEventListener('scroll', ()=>{ totop.classList.toggle('show', window.scrollY > 600); });
+totop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
